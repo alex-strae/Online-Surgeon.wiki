@@ -22,7 +22,7 @@ Online Surgeon API is a secured Spring Boot application using an external H2 dat
 Online Surgeon is a RESTful application. These end points are available at all times, if the appropriate data is fed.
 * As a USER you may GET and POST. As an ADMIN you may also update (PUT) and DELETE.
 * If POSTing, a new and unique ID will be generated for you.
-* If you try and POST a person or pathosis with an existing ID, the program will throw a 403.
+* If you try to POST a person or pathosis with a specified ID, existing or not, the program will generate a new ID instead.
 * If POSTing a new person you need to specify at least firstName, lastName.
 * If POSTing a new pathosis you need to specify at least a name, a symptomOne and a mortality rate (1-5).
 
