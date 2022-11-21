@@ -1,12 +1,12 @@
 # Online Surgeon API
 
-* The goal of the program is 'cure' patients from various diseases.
-* An external .sql file is loaded at boot and populates the Hibernate-created tables with 50 persons and 15 pathosis (diseases). The persons have a first name, last name, age, and a postal code. The also get unique IDs. The pathosis each have a name, three different symptoms and a mortality level. They are given unique IDs.
+* The goal of the program is 'cure' patients from various diseases, either by sending them to a queue or a stack.
+* An external .sql file is loaded at boot and populates the Hibernate-created tables with 50 persons and 15 pathosis (diseases). The persons have a first name, last name, age, a postal code and a unique ID. The pathosis each have a name, three different symptoms and a mortality level. They are given unique IDs.
 * Persons are infected with a random pathosis, rendering them into patients, and are sent to the waiting room. 
 * There, patients are sorted after mortality of their disease, and then sent to a queue (with FIFO-policy). This is more in line with a real world scenario; most severe cases have priority. There is another option: sending the patients to a stack (with LIFO-policy).
 * Every patients "surgery" consumes time units. Available time units are provided with each patients-to-surgery request. The higher the mortality, the more time consumed. This means the doctor will save more lives by sending patients to a stack since the lower, "easier" cases are treated first. 
 
-## External libraries / setup
+## Third-party libraries / setup
 Online Surgeon API is a secured Spring Boot application using an external H2 database for management of persons, pathosis (diseases) and patients. It has Google Guava and lombok dependencies, among others. It uses Hibernate ORM for SQL querying (except for a .sql file loaded at boot which has standard SQL queries).
 
 ## Security
